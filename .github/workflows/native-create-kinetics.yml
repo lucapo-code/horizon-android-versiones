@@ -18,12 +18,13 @@ permissions:
   contents: read
 
 jobs:
-  build-arm64:
+  build-arm32:
     runs-on: ubuntu-24.04
     timeout-minutes: 175
     env:
       NATIVE_CACHE: ${{ github.workspace }}/../native-cache
       PROFILE: fast
+      ABI: armeabi-v7a
       # El APK no se puede armar en este fork: packaging/android/native/java_launcher.c
       # no existe en el arbol (hueco heredado del upstream). Cortamos en la libreria,
       # que es lo que contiene la cinetica create_kinetics compilada.
@@ -46,7 +47,7 @@ jobs:
             "build-tools;35.0.0" "platforms;android-36" "ndk;28.2.13676358" > /dev/null
       - name: Install Rust for Android and cargo-ndk
         run: |
-          rustup toolchain install 1.95.0 --profile minimal --target aarch64-linux-android
+          rustup toolchain install 1.95.0 --profile minimal --target armv7-linux-androideabi
           rustup default 1.95.0
           cargo install cargo-ndk --version 3.5.4 --locked
       - name: Add swap for the release build
@@ -67,6 +68,6 @@ jobs:
           ls -l out
       - uses: actions/upload-artifact@v4
         with:
-          name: starling-create-kinetics-arm64
+          name: starling-create-kinetics-armeabi-v7a
           path: out/
           retention-days: 14

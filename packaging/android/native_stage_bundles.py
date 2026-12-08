@@ -173,7 +173,7 @@ def wire_api(work: pathlib.Path, build: pathlib.Path):
     am_path.write_text(am_txt, encoding="utf-8")
 
 
-def write_build_json(build, mods, out, key, commit, profile, mixins):
+def write_build_json(build, mods, out, key, commit, profile, mixins, abi="arm64-v8a", rust_target="aarch64-linux-android"):
     sys.path.insert(0, str(pathlib.Path(build) / "packaging/android"))
     from native_mod_permissions import needs
 
@@ -198,6 +198,8 @@ def write_build_json(build, mods, out, key, commit, profile, mixins):
             "version": version,
             "commit": commit,
             "profile": profile,
+            "abi": abi,
+            "rust_target": rust_target,
             "mixins": mixins,
             "mods": listed,
             "permissions": sorted({p for m in listed for p in m.get("permissions", [])}),

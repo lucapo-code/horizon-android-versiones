@@ -17,6 +17,12 @@ out=$(cd "$2" && pwd)
 shift 2
 cache=${NATIVE_CACHE:-$HOME/.cache/horizon-native}
 profile=${PROFILE:-fast}
+abi=${ABI:-arm64-v8a}
+case "$abi" in
+  arm64-v8a) rust_target=aarch64-linux-android ;;
+  armeabi-v7a) rust_target=armv7-linux-androideabi ;;
+  *) fail "unsupported ABI: $abi (expected arm64-v8a or armeabi-v7a)" ;;
+esac
 mkdir -p "$cache"
 
 tools=$cache/mixins-${MIXINS_REV:0:12}
@@ -51,11 +57,11 @@ python3 "$source/packaging/android/native_mod_adapt.py" "$work/source" "$work/mo
 
 key=$(
   {
-    echo "$commit $profile $MIXINS_REV"
+    echo "$commit $profile $MIXINS_REV $abi"
     (cd "$work/mods" && find . -type f -print0 | sort -z | xargs -0 sha256sum)
   } | sha256sum | cut -c1-16
 )
-echo "native_build: build $key of $commit with $(ls "$work/mods" | tr '\n' ' ')"
+echo "native_build: build $key of $commit for $abi with $(ls "$work/mods" | tr '\n' ' ')"
 
 mkdir -p "$work/api_only_mods"
 for d in "$work/mods"/*; do
@@ -87,7 +93,7 @@ cmp -s "$work/manifest" "$build/$manifest" || cp "$work/manifest" "$build/$manif
 python3 "$source/packaging/android/native_stage_bundles.py" --wire-api "$work" "$build"
 
 rm -f "$build"/target/android/horizon-*.apk
-(cd "$build" && python3 packaging/android/build_apk.py --profile "$profile" ${NATIVE_LIBRARY_ONLY:+--library-only})
+(cd "$build" && ABI="$abi" python3 packaging/android/build_apk.py --profile "$profile" ${NATIVE_LIBRARY_ONLY:+--library-only})
 
 library=$build/target/android/libhorizon_android.so
 cp "$library" "$out/libhorizon_android.so"
@@ -99,6 +105,6 @@ if [ -d "$work/native_content" ] && [ -n "$(ls -A "$work/native_content" 2>/dev/
   rm -rf "$out/native-content"
   cp -r "$work/native_content" "$out/native-content"
 fi
-[ -n "${NATIVE_LIBRARY_ONLY:-}" ] || cp "$build"/target/android/horizon-*-arm64-v8a.apk "$out/"
-python3 "$source/packaging/android/native_stage_bundles.py" --write-build-json "$build" "$work/mods" "$out" "$key" "$commit" "$profile" "$MIXINS_REV"
+[ -n "${NATIVE_LIBRARY_ONLY:-}" ] || cp "$build"/target/android/horizon-*-"$abi".apk "$out/"
+python3 "$source/packaging/android/native_stage_bundles.py" --write-build-json "$build" "$work/mods" "$out" "$key" "$commit" "$profile" "$MIXINS_REV" "$abi" "$rust_target"
 cat "$out/build.json"

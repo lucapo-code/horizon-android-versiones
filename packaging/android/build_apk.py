@@ -45,8 +45,18 @@ TARGET_SDK = 35
 PLATFORM = 36
 BUILD_TOOLS = "35.0.0"
 NDK = "28.2.13676358"
-ABI = "arm64-v8a"
-TRIPLE = "aarch64-linux-android"
+ABIS = {
+    "arm64-v8a": {"rust": "aarch64-linux-android", "clang": "aarch64-linux-android", "sysroot": "aarch64-linux-android"},
+    # Rust and Android use different spellings here: cargo/rustc target armv7-linux-*,
+    # NDK clang executable armv7a-linux-*, sysroot library folder arm-linux-*.
+    "armeabi-v7a": {"rust": "armv7-linux-androideabi", "clang": "armv7a-linux-androideabi", "sysroot": "arm-linux-androideabi"},
+}
+ABI = os.environ.get("ABI", "arm64-v8a")
+if ABI not in ABIS:
+    sys.exit(f"build_apk: unsupported ABI {ABI!r}; expected one of {', '.join(sorted(ABIS))}")
+TRIPLE = ABIS[ABI]["rust"]
+CLANG_TRIPLE = ABIS[ABI]["clang"]
+SYSROOT_TRIPLE = ABIS[ABI]["sysroot"]
 LIBRARY = "horizon_android"
 # Every LOAD segment aligned for 16 KB pages, which Android 15 devices may use.
 PAGE_FLAGS = "-C link-arg=-Wl,-z,max-page-size=16384"
@@ -108,7 +118,7 @@ def build_launchers(ndk, out):
     """The `java` and `javac` horizon-prepare runs on the phone (native/java_launcher.c), with the
     C++ runtime the Java runtime's libraries need: an app runs programs only from its library
     folder, so they go in the APK as libraries."""
-    clang = ndk_tool(ndk, f"{TRIPLE}{MIN_SDK}-clang")
+    clang = ndk_tool(ndk, f"{CLANG_TRIPLE}{MIN_SDK}-clang")
     source = HERE / "native" / "java_launcher.c"
     libraries = {}
     for name, flags in (("libhorizon_java.so", []), ("libhorizon_javac.so", ["-DJAVAC"])):
@@ -119,7 +129,7 @@ def build_launchers(ndk, out):
         )
         libraries[name] = target
     sysroot = ndk_tool(ndk, "clang").parent.parent / "sysroot"
-    libraries["libc++_shared.so"] = sysroot / "usr" / "lib" / TRIPLE / "libc++_shared.so"
+    libraries["libc++_shared.so"] = sysroot / "usr" / "lib" / SYSROOT_TRIPLE / "libc++_shared.so"
     return libraries
 
 
