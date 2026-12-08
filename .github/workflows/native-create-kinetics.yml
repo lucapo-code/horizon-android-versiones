@@ -24,6 +24,10 @@ jobs:
     env:
       NATIVE_CACHE: ${{ github.workspace }}/../native-cache
       PROFILE: fast
+      # El APK no se puede armar en este fork: packaging/android/native/java_launcher.c
+      # no existe en el arbol (hueco heredado del upstream). Cortamos en la libreria,
+      # que es lo que contiene la cinetica create_kinetics compilada.
+      NATIVE_LIBRARY_ONLY: '1'
     steps:
       - uses: actions/checkout@v4
         with:
