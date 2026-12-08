@@ -1,6 +1,7 @@
 name: create-hmod
 # Build and validate the Create content mod (.hmod) and the Create native source bundle (.hnmod).
-# Heavy compilation stays on GitHub Actions. The Create jar is fetched from Modrinth and checked by SHA-512.
+# Heavy compilation stays on GitHub Actions. The Create jar is fetched from Modrinth, checked by SHA-512,
+# and its assets/create/ are embedded in the .hmod (Horizon manifests have no asset fetch).
 
 on:
   workflow_dispatch:
@@ -42,6 +43,7 @@ jobs:
         run: |
           rm -rf create-mod
           python3 tools/create_hmod/gen_create.py create.jar create-mod
+          python3 tools/create_hmod/embed_create_assets.py create.jar create-mod
       - name: Validate Create model, blockstate and texture references
         run: python3 tools/create_hmod/validate_create_assets.py create.jar create-mod
       - name: Build and check create.hmod
@@ -56,7 +58,7 @@ jobs:
           cd native-mods/create_kinetics
           zip -qr "$GITHUB_WORKSPACE/create_kinetics.hnmod" horizon-native.json mixins
           cd "$GITHUB_WORKSPACE"
-          cargo horizon-mod check create_kinetics.hnmod --kind native
+          cargo horizon-mod check create_kinetics.hnmod
       - uses: actions/upload-artifact@v4
         with:
           name: create-mods

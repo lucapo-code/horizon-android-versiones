@@ -4,8 +4,8 @@
 Uso: gen_create.py <create.jar> <carpeta_salida>
 
 Lee del jar SOLO la estructura (nombres de bloques e items, propiedades de estado de cada blockstate) y escribe
-declaraciones de registro. Las texturas, modelos y sonidos (All Rights Reserved) NO se copian: el manifiesto los
-descarga en el dispositivo desde Modrinth ([assets.fetch], comprobado por SHA-512).
+declaraciones de registro. Las texturas, modelos y sonidos (All Rights Reserved) NO se copian: los agrega
+embed_create_assets.py en CI desde el jar verificado por SHA-512 (el manifiesto de Horizon no tiene fetch).
 
 Alcance: contenido ESTATICO (bloques e items colocables/obtenibles). La cinetica, las maquinas y los menus de Create
 necesitan mods nativos (.hnmod) y la API de entidades de bloque (0.4) de Horizon, que todavia no existe.
@@ -157,13 +157,6 @@ api = "0.2"
 side = "both"
 capabilities = ["registries"]
 
-[assets.fetch]
-modrinth = "create"
-version = "6.0.10+mc1.21.1"
-file = "create-1.21.1-6.0.10.jar"
-size = {size}
-sha512 = "{sha}"
-take = ["assets/{NS}/"]
 '''
     w("horizon-mod.toml", manifest)
     print(json.dumps({"bloques": len(blocks), "items": len(items), "omitidos": len(skipped),
