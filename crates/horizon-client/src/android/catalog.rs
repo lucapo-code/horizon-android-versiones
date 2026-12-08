@@ -1011,6 +1011,7 @@ impl Catalog {
                     continue;
                 }
                 let mod_id = name
+                    .strip_suffix(".hnmod")
                     .or_else(|| name.strip_suffix(".hmod"))
                     .or_else(|| name.strip_suffix(".jar"))
                     .unwrap_or(&name);
@@ -1071,6 +1072,7 @@ impl Catalog {
                     .or_else(|| item.file.strip_prefix("horizon-mods/"))
                     .unwrap_or(&item.file);
                 let raw_id = raw_id
+                    .strip_suffix(".hnmod")
                     .or_else(|| raw_id.strip_suffix(".hmod"))
                     .or_else(|| raw_id.strip_suffix(".jar"))
                     .unwrap_or(raw_id);

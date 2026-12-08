@@ -139,7 +139,7 @@ impl Game<'_> {
                         horizon_client::keybinds::KeyBinds::default_of(mapping),
                     ) == Some(key)
                 } else {
-                    horizon_client::keybinds::key_code(token).is_some_and(|physical| {
+                    horizon_client::keybinds::key_code(&token).is_some_and(|physical| {
                         physical == key
                             || self
                                 .settings
@@ -161,10 +161,10 @@ impl Game<'_> {
                     horizon_client::keybinds::mouse_button(
                         horizon_client::keybinds::KeyBinds::default_of(mapping),
                     ) == Some(button)
-                } else if horizon_client::keybinds::mouse_button(token) == Some(button) {
+                } else if horizon_client::keybinds::mouse_button(&token) == Some(button) {
                     true
                 } else {
-                    horizon_client::keybinds::key_code(token).is_some_and(|physical| {
+                    horizon_client::keybinds::key_code(&token).is_some_and(|physical| {
                         self.settings
                             .keys
                             .translate_all(physical)

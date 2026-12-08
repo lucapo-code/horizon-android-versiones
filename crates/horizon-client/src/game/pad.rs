@@ -174,6 +174,8 @@ impl Pads {
                         || self
                             .touch
                             .held_custom_tokens()
+                            .iter()
+                            .map(String::as_str)
                             .chain(self.late_custom_releases.iter().map(String::as_str))
                             .any(|t| {
                                 matches!(
@@ -190,6 +192,8 @@ impl Pads {
                         || self
                             .touch
                             .held_custom_tokens()
+                            .iter()
+                            .map(String::as_str)
                             .chain(self.late_custom_releases.iter().map(String::as_str))
                             .any(|t| {
                                 matches!(
