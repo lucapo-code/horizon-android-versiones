@@ -1,0 +1,29 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": false,
+ "state_properties": {
+  "facing": {
+   "type": "enum",
+   "values": [
+    "east",
+    "north",
+    "south",
+    "west"
+   ]
+  },
+  "has_book": {
+   "type": "boolean"
+  },
+  "powered": {
+   "type": "boolean"
+  }
+ },
+ "default_state": {
+  "facing": "east",
+  "has_book": "false",
+  "powered": "false"
+ }
+}

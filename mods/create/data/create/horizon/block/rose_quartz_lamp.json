@@ -1,0 +1,23 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": true,
+ "state_properties": {
+  "activate": {
+   "type": "boolean"
+  },
+  "powered": {
+   "type": "boolean"
+  },
+  "powering": {
+   "type": "boolean"
+  }
+ },
+ "default_state": {
+  "activate": "false",
+  "powered": "false",
+  "powering": "false"
+ }
+}

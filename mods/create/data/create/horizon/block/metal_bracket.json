@@ -1,0 +1,36 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": true,
+ "state_properties": {
+  "axis_along_first": {
+   "type": "boolean"
+  },
+  "facing": {
+   "type": "enum",
+   "values": [
+    "down",
+    "east",
+    "north",
+    "south",
+    "up",
+    "west"
+   ]
+  },
+  "type": {
+   "type": "enum",
+   "values": [
+    "cog",
+    "pipe",
+    "shaft"
+   ]
+  }
+ },
+ "default_state": {
+  "axis_along_first": "false",
+  "facing": "down",
+  "type": "cog"
+ }
+}

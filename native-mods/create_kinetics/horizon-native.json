@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "create_kinetics",
+  "version": "0.1.0",
+  "game": "26.3",
+  "horizon": "8a738c3b980ed92546f6240a39998fd94978709b",
+  "mixins": "1e758beab4f00b7ab82183f5b4a7ec4f42599a98",
+  "hooks": 415
+}

@@ -1,0 +1,47 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": true,
+ "state_properties": {
+  "east": {
+   "type": "enum",
+   "values": [
+    "low",
+    "tall"
+   ]
+  },
+  "north": {
+   "type": "enum",
+   "values": [
+    "low",
+    "tall"
+   ]
+  },
+  "south": {
+   "type": "enum",
+   "values": [
+    "low",
+    "tall"
+   ]
+  },
+  "up": {
+   "type": "boolean"
+  },
+  "west": {
+   "type": "enum",
+   "values": [
+    "low",
+    "tall"
+   ]
+  }
+ },
+ "default_state": {
+  "east": "low",
+  "north": "low",
+  "south": "low",
+  "up": "false",
+  "west": "low"
+ }
+}

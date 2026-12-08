@@ -1,0 +1,34 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": true,
+ "state_properties": {
+  "axis": {
+   "type": "enum",
+   "values": [
+    "x",
+    "y",
+    "z"
+   ]
+  },
+  "axis_along_first": {
+   "type": "boolean"
+  },
+  "part": {
+   "type": "enum",
+   "values": [
+    "end",
+    "middle",
+    "none",
+    "start"
+   ]
+  }
+ },
+ "default_state": {
+  "axis": "x",
+  "axis_along_first": "false",
+  "part": "end"
+ }
+}

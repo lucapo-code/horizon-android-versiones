@@ -1,0 +1,15 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": false,
+ "state_properties": {
+  "valid": {
+   "type": "boolean"
+  }
+ },
+ "default_state": {
+  "valid": "false"
+ }
+}

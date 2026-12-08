@@ -1,0 +1,16 @@
+id = "create"
+name = "Create (contenido)"
+version = "0.1.0"
+description = "Bloques e items de Create 1.21.1 para Horizon 26.3. Solo contenido estatico: sin cinetica ni maquinas todavia."
+authors = ["Creators of Create (codigo MIT)"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+
+[assets.fetch]
+modrinth = "create"
+version = "6.0.10+mc1.21.1"
+file = "create-1.21.1-6.0.10.jar"
+size = 19123767
+sha512 = "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b"
+take = ["assets/create/"]

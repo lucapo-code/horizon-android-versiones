@@ -1,0 +1,42 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": true,
+ "state_properties": {
+  "backwards": {
+   "type": "boolean"
+  },
+  "powered": {
+   "type": "boolean"
+  },
+  "rail_type": {
+   "type": "enum",
+   "values": [
+    "activator_rail",
+    "controller_rail",
+    "detector_rail",
+    "powered_rail",
+    "regular"
+   ]
+  },
+  "shape": {
+   "type": "enum",
+   "values": [
+    "east_west",
+    "north_south"
+   ]
+  },
+  "waterlogged": {
+   "type": "boolean"
+  }
+ },
+ "default_state": {
+  "backwards": "false",
+  "powered": "false",
+  "rail_type": "activator_rail",
+  "shape": "east_west",
+  "waterlogged": "false"
+ }
+}

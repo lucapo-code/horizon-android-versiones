@@ -1,0 +1,66 @@
+name: create-hmod
+# Build and validate the Create content mod (.hmod) and the Create native source bundle (.hnmod).
+# Heavy compilation stays on GitHub Actions. The Create jar is fetched from Modrinth and checked by SHA-512.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [create-port-kinetics]
+    paths:
+      - 'mods/create/**'
+      - 'native-mods/create_kinetics/**'
+      - 'tools/create_hmod/**'
+      - '.github/workflows/create-hmod.yml'
+      - 'crates/cargo-horizon-mod/**'
+      - 'crates/horizon-mods/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup toolchain install stable --profile minimal && rustup default stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build cargo-horizon-mod
+        run: cargo build --release -p cargo-horizon-mod
+      - name: Download and verify Create jar
+        run: |
+          curl -sSL -A "lucapo-code/horizon-create-port" -o create.jar \
+            https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar
+          echo "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b  create.jar" | sha512sum -c -
+      - name: Regenerate Create content mod
+        run: |
+          rm -rf create-mod
+          python3 tools/create_hmod/gen_create.py create.jar create-mod
+      - name: Validate Create model, blockstate and texture references
+        run: python3 tools/create_hmod/validate_create_assets.py create.jar create-mod
+      - name: Build and check create.hmod
+        run: |
+          export PATH="$PWD/target/release:$PATH"
+          cd create-mod
+          cargo horizon-mod build
+          cargo horizon-mod check target/horizon-mod/create.hmod
+      - name: Pack and check create_kinetics.hnmod
+        run: |
+          export PATH="$PWD/target/release:$PATH"
+          cd native-mods/create_kinetics
+          zip -qr "$GITHUB_WORKSPACE/create_kinetics.hnmod" horizon-native.json mixins
+          cd "$GITHUB_WORKSPACE"
+          cargo horizon-mod check create_kinetics.hnmod --kind native
+      - uses: actions/upload-artifact@v4
+        with:
+          name: create-mods
+          path: |
+            create-mod/target/horizon-mod/create.hmod
+            create_kinetics.hnmod
+          if-no-files-found: error

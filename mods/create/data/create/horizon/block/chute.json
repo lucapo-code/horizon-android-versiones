@@ -1,0 +1,36 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": true,
+ "state_properties": {
+  "facing": {
+   "type": "enum",
+   "values": [
+    "down",
+    "east",
+    "north",
+    "south",
+    "west"
+   ]
+  },
+  "shape": {
+   "type": "enum",
+   "values": [
+    "encased",
+    "intersection",
+    "normal",
+    "window"
+   ]
+  },
+  "waterlogged": {
+   "type": "boolean"
+  }
+ },
+ "default_state": {
+  "facing": "down",
+  "shape": "encased",
+  "waterlogged": "false"
+ }
+}

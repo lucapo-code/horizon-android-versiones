@@ -1,0 +1,19 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": false,
+ "state_properties": {
+  "flame_type": {
+   "type": "enum",
+   "values": [
+    "regular",
+    "soul"
+   ]
+  }
+ },
+ "default_state": {
+  "flame_type": "regular"
+ }
+}

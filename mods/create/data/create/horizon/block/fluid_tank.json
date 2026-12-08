@@ -1,0 +1,31 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": true,
+ "state_properties": {
+  "bottom": {
+   "type": "boolean"
+  },
+  "shape": {
+   "type": "enum",
+   "values": [
+    "plain",
+    "window",
+    "window_ne",
+    "window_nw",
+    "window_se",
+    "window_sw"
+   ]
+  },
+  "top": {
+   "type": "boolean"
+  }
+ },
+ "default_state": {
+  "bottom": "false",
+  "shape": "plain",
+  "top": "false"
+ }
+}

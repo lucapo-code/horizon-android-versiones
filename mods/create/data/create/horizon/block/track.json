@@ -1,0 +1,44 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": true,
+ "state_properties": {
+  "shape": {
+   "type": "enum",
+   "values": [
+    "ae",
+    "an",
+    "as",
+    "aw",
+    "cr_d",
+    "cr_ndx",
+    "cr_ndz",
+    "cr_o",
+    "cr_pdx",
+    "cr_pdz",
+    "nd",
+    "none",
+    "pd",
+    "te",
+    "tn",
+    "ts",
+    "tw",
+    "xo",
+    "zo"
+   ]
+  },
+  "turn": {
+   "type": "boolean"
+  },
+  "waterlogged": {
+   "type": "boolean"
+  }
+ },
+ "default_state": {
+  "shape": "ae",
+  "turn": "false",
+  "waterlogged": "false"
+ }
+}

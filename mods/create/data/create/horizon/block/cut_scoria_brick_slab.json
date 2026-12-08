@@ -1,0 +1,20 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": true,
+ "state_properties": {
+  "type": {
+   "type": "enum",
+   "values": [
+    "bottom",
+    "double",
+    "top"
+   ]
+  }
+ },
+ "default_state": {
+  "type": "bottom"
+ }
+}

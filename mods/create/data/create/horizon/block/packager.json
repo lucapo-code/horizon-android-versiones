@@ -1,0 +1,31 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": true,
+ "state_properties": {
+  "facing": {
+   "type": "enum",
+   "values": [
+    "down",
+    "east",
+    "north",
+    "south",
+    "up",
+    "west"
+   ]
+  },
+  "linked": {
+   "type": "boolean"
+  },
+  "powered": {
+   "type": "boolean"
+  }
+ },
+ "default_state": {
+  "facing": "down",
+  "linked": "false",
+  "powered": "false"
+ }
+}

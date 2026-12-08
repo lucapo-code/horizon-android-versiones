@@ -1,0 +1,39 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": false,
+ "state_properties": {
+  "facing": {
+   "type": "enum",
+   "values": [
+    "east",
+    "north",
+    "south",
+    "west"
+   ]
+  },
+  "powered": {
+   "type": "boolean"
+  },
+  "shape": {
+   "type": "enum",
+   "values": [
+    "extended",
+    "pulling",
+    "pushing",
+    "retracted"
+   ]
+  },
+  "waterlogged": {
+   "type": "boolean"
+  }
+ },
+ "default_state": {
+  "facing": "east",
+  "powered": "false",
+  "shape": "extended",
+  "waterlogged": "false"
+ }
+}

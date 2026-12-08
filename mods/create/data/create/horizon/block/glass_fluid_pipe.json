@@ -1,0 +1,24 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": false,
+ "state_properties": {
+  "alt": {
+   "type": "boolean"
+  },
+  "axis": {
+   "type": "enum",
+   "values": [
+    "x",
+    "y",
+    "z"
+   ]
+  }
+ },
+ "default_state": {
+  "alt": "false",
+  "axis": "x"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": true,
+ "state_properties": {
+  "attachment": {
+   "type": "enum",
+   "values": [
+    "ceiling",
+    "double_wall",
+    "floor",
+    "single_wall"
+   ]
+  },
+  "facing": {
+   "type": "enum",
+   "values": [
+    "east",
+    "north",
+    "south",
+    "west"
+   ]
+  },
+  "powered": {
+   "type": "boolean"
+  }
+ },
+ "default_state": {
+  "attachment": "ceiling",
+  "facing": "east",
+  "powered": "false"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": true,
+ "state_properties": {
+  "axis": {
+   "type": "enum",
+   "values": [
+    "x",
+    "z"
+   ]
+  },
+  "shape": {
+   "type": "enum",
+   "values": [
+    "closed",
+    "cross",
+    "straight",
+    "t_left",
+    "t_right",
+    "window"
+   ]
+  }
+ },
+ "default_state": {
+  "axis": "x",
+  "shape": "closed"
+ }
+}

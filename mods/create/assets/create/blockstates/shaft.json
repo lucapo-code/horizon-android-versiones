@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "axis=x": {
+   "model": "create:block/empty"
+  },
+  "axis=y": {
+   "model": "create:block/empty"
+  },
+  "axis=z": {
+   "model": "create:block/empty"
+  }
+ }
+}

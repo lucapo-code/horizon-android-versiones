@@ -1,0 +1,23 @@
+{
+ "template": "minecraft:stone",
+ "properties": {
+  "hardness": 2.0
+ },
+ "item": true,
+ "state_properties": {
+  "powered": {
+   "type": "boolean"
+  },
+  "type": {
+   "type": "enum",
+   "values": [
+    "cross_signal",
+    "entry_signal"
+   ]
+  }
+ },
+ "default_state": {
+  "powered": "false",
+  "type": "cross_signal"
+ }
+}
